@@ -1,0 +1,43 @@
+<!-- Tarjeta que muestra la información de un único combatiente. -->
+<article class="fighter-card" [class.defeated]="fighter.status === 'derrotado'">
+  <!-- Nombre y facción a la que pertenece el combatiente. -->
+  <header class="fighter-header">
+    <h3>{{ fighter.name }}</h3>
+    <!-- El Pipe personalizado transforma la facción en su emblema y nombre. -->
+    <span class="fighter-faction">
+      {{ fighter.faction | factionBadge }}
+    </span>
+  </header>
+  <!-- Información general del combatiente. -->
+  <div class="fighter-info">
+    <p><strong>Estado:</strong> {{ fighter.status }}</p>
+    <p><strong>Victorias:</strong> {{ fighter.victories }}</p>
+    <p><strong>Potencia de ataque:</strong> {{ fighter.attackPower }}</p>
+  </div>
+  <!-- Muestra los puntos de vida actuales y máximos del combatiente. -->
+  <div class="fighter-health">
+    <div class="health-label">
+      <strong>Salud</strong>
+      <span>{{ fighter.health }} / {{ fighter.maxHealth }} HP</span>
+    </div>
+    <!-- Barra visual que representa la salud restante. -->
+    <progress [value]="fighter.health" [max]="fighter.maxHealth"></progress>
+    <!-- El Pipe percent convierte la proporción de salud en un porcentaje. -->
+    <p>{{ (fighter.health / fighter.maxHealth) | percent }}</p>
+  </div>
+
+  <!-- Mensaje que aparece cuando el combatiente llega a cero puntos de vida. -->
+  @if (fighter.status === 'derrotado') {
+  <p class="defeated-message">💀 Combatiente derrotado</p>
+  }
+
+  <!-- Botones para realizar acciones sobre el combatiente. -->
+  <div class="fighter-actions">
+    <!-- Emite el evento de ataque, pero se desactiva si está derrotado. -->
+    <button type="button" (click)="onAttack()" [disabled]="fighter.status === 'derrotado'">⚔️ Atacar</button>
+    <!-- Emite el evento de curación y se desactiva cuando tiene la salud máxima. -->
+    <button type="button" (click)="onHeal()" [disabled]="fighter.health === fighter.maxHealth">💚 Curar</button>
+    <!-- Emite el evento para retirar al combatiente de la arena. -->
+    <button type="button" (click)="onDismiss()">Retirar</button>
+  </div>
+</article>

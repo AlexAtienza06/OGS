@@ -1,0 +1,238 @@
+
+:host {
+  display: block;
+}
+
+.challenge-page {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.challenge-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* CABECERA */
+
+.challenge-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #cbd5e1;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: #ffffff;
+}
+
+.eyebrow {
+  display: block;
+  color: #f59e0b;
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.challenge-header h1 {
+  font-size: 2.5rem;
+  margin: 0 0 12px;
+}
+
+.challenge-header h1 span {
+  color: #f59e0b;
+}
+
+.intro {
+  color: #94a3b8;
+  font-size: 1.1rem;
+}
+
+/* GUÍA DE REQUISITOS */
+
+.briefing-box {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-left: 4px solid #f59e0b;
+  border-radius: 10px;
+  padding: 22px;
+  margin-bottom: 30px;
+}
+
+.briefing-box h3 {
+  margin-top: 0;
+  color: #fbbf24;
+}
+
+.requirements-list {
+  padding-left: 22px;
+  line-height: 1.7;
+  color: #cbd5e1;
+}
+
+.requirements-list li {
+  margin-bottom: 10px;
+}
+
+.requirements-list strong {
+  color: #f8fafc;
+}
+
+.briefing-box code {
+  color: #fbbf24;
+  background: #0f172a;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+.requirements-note {
+  margin-bottom: 0;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+/* ZONA DE COMBATE */
+
+.work-area {
+  background: #172033;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 25px;
+}
+
+.battle-summary {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.battle-summary h2 {
+  color: #fbbf24;
+  font-size: 1.6rem;
+  margin-top: 0;
+}
+
+.health-summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.dragon-health,
+.robot-health {
+  padding: 18px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.dragon-health {
+  background: #3b252b;
+  border: 1px solid #ef4444;
+}
+
+.robot-health {
+  background: #1e3448;
+  border: 1px solid #38bdf8;
+}
+
+.dragon-health h3,
+.robot-health h3 {
+  margin-top: 0;
+}
+
+.dragon-health p,
+.robot-health p {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 0;
+}
+
+/* CUADRÍCULA DE COMBATIENTES */
+
+.fighters-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* MENSAJES DE LA BATALLA */
+
+.workspace-placeholder,
+.battle-result {
+  text-align: center;
+  padding: 35px 20px;
+  background: #1e293b;
+  border: 1px solid #475569;
+  border-radius: 10px;
+}
+
+.workspace-icon {
+  display: block;
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+
+.workspace-placeholder h3,
+.battle-result h3 {
+  color: #fbbf24;
+}
+
+.workspace-placeholder p,
+.battle-result p {
+  color: #cbd5e1;
+}
+
+.battle-result {
+  margin-top: 25px;
+  border-color: #ef4444;
+}
+
+/* BOTÓN DE REINICIO */
+
+.reset-button {
+  display: block;
+  margin: 30px auto 0;
+  padding: 12px 25px;
+  background: #b45309;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.reset-button:hover {
+  background: #d97706;
+}
+
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 700px) {
+  .challenge-page {
+    padding: 25px 12px;
+  }
+
+  .challenge-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .health-summary,
+  .fighters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .work-area {
+    padding: 15px;
+  }
+}
